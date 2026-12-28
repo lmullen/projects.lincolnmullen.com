@@ -10,6 +10,7 @@ Standalone projects served at <https://projects.lincolnmullen.com>, a subdomain 
 
 - Each project is a directory of static files under `deploy/` (for example `deploy/us-boundaries/`), served at `https://projects.lincolnmullen.com/<directory>/`.
 - `deploy/index.html` redirects the subdomain's root to lincolnmullen.com.
+- `deploy/sitemap.xml` is maintained by hand, and `deploy/robots.txt` points to it. When you add, rename, or remove a project, update the sitemap. List the URL that Cloudflare serves, without `.html` (`/spatial-workshop/data-maps`, not `/spatial-workshop/data-maps.html`, which redirects). Leave out unfinished pages: several in `spatial-workshop/` are empty outlines.
 - The site is a Cloudflare Worker with static assets (`wrangler.jsonc`, `assets.directory` set to `./deploy`). Deploy with `npx wrangler deploy`.
 - Projects use Domesday (`lmullen/domesday`), my own analytics, for tracking, not Google Analytics.
 
